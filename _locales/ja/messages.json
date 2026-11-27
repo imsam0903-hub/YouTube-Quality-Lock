@@ -1,0 +1,200 @@
+{
+  "title": {
+    "message": "YouTube 画質固定"
+  },
+  "description": {
+    "message": "YouTube で好みの画質を自動でリクエストし、動画の切り替え時に再適用します。"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "system": {
+    "message": "Chrome の言語を使用"
+  },
+  "tagline": {
+    "message": "お好みの画質で再生"
+  },
+  "enabled": {
+    "message": "画質を自動適用"
+  },
+  "quality": {
+    "message": "標準の画質"
+  },
+  "fallback": {
+    "message": "未対応の場合は直下の画質、それもなければ最低画質を使用します。"
+  },
+  "preferPremium": {
+    "message": "Premium 画質を優先"
+  },
+  "premiumHint": {
+    "message": "同じ解像度で利用可能な場合は高ビットレートを優先します。"
+  },
+  "profiles": {
+    "message": "FPS・ショート別の画質"
+  },
+  "lowFps": {
+    "message": "30 fps 以下"
+  },
+  "highFps": {
+    "message": "30 fps 超"
+  },
+  "profileHint": {
+    "message": "ショート設定、FPS 設定、標準設定の順に優先します。FPS が不明なら標準設定を使います。"
+  },
+  "options": {
+    "message": "自動適用・復旧・バッジ"
+  },
+  "enforce": {
+    "message": "画質低下時に再適用"
+  },
+  "respectManual": {
+    "message": "手動設定を次の動画まで維持"
+  },
+  "showBadge": {
+    "message": "ツールバーに現在の画質を表示"
+  },
+  "recoveryOptions": {
+    "message": "エラー・連続バッファリング時"
+  },
+  "lower": {
+    "message": "段階的に下げてから自動にする"
+  },
+  "auto": {
+    "message": "YouTube 自動"
+  },
+  "disabled": {
+    "message": "無効"
+  },
+  "recoveryHint": {
+    "message": "45 秒以内に 3 回停止するか 12 秒待つと復旧します。エラー時は自動に切り替え、手動設定は維持します。"
+  },
+  "tabStatus": {
+    "message": "現在のタブの状態"
+  },
+  "refresh": {
+    "message": "状態を更新"
+  },
+  "profile": {
+    "message": "適用プロファイル"
+  },
+  "fps": {
+    "message": "検出した FPS"
+  },
+  "target": {
+    "message": "目標画質"
+  },
+  "current": {
+    "message": "プレーヤーの報告値"
+  },
+  "premium": {
+    "message": "Premium の状態"
+  },
+  "frame": {
+    "message": "動画サイズ"
+  },
+  "saveHint": {
+    "message": "画質設定を保存すると手動・復旧状態が解除され、設定が再適用されます。"
+  },
+  "save": {
+    "message": "保存して YouTube に適用"
+  },
+  "inherit": {
+    "message": "標準設定を使用"
+  },
+  "inheritFps": {
+    "message": "FPS 別または標準設定"
+  },
+  "highest": {
+    "message": "利用可能な最高画質"
+  },
+  "checking": {
+    "message": "確認中…"
+  },
+  "waiting": {
+    "message": "動画の準備中"
+  },
+  "matched": {
+    "message": "設定画質を適用済み"
+  },
+  "applying": {
+    "message": "画質をリクエスト済み・確認中"
+  },
+  "ad": {
+    "message": "広告再生中"
+  },
+  "off": {
+    "message": "自動適用はオフ"
+  },
+  "unsupported": {
+    "message": "画質制御を利用できません"
+  },
+  "manual": {
+    "message": "手動設定を維持中"
+  },
+  "recovery": {
+    "message": "再生を復旧中"
+  },
+  "openTab": {
+    "message": "YouTube の動画タブで状態を確認できます。"
+  },
+  "connecting": {
+    "message": "プレーヤーの接続待ち"
+  },
+  "connectionError": {
+    "message": "接続できません。YouTube のタブを再読み込みしてください。"
+  },
+  "confirmed": {
+    "message": "Premium 確認済み"
+  },
+  "standard": {
+    "message": "通常画質"
+  },
+  "defaultProfile": {
+    "message": "標準・FPS 確認中"
+  },
+  "statusHint": {
+    "message": "切り替え後、画質やサイズの更新に時間がかかる場合があります。"
+  },
+  "loadError": {
+    "message": "設定を読み込めません。ポップアップを開き直してください。"
+  },
+  "saved": {
+    "message": "保存済み・接続した YouTube タブ"
+  },
+  "nextVideo": {
+    "message": "保存しました。次の動画から適用します。"
+  },
+  "savedRetry": {
+    "message": "保存しました。再接続するには YouTube のタブを再読み込みしてください。"
+  },
+  "saveError": {
+    "message": "保存できません。ポップアップを開き直して設定を確認してください。"
+  },
+  "openVideo": {
+    "message": "動画を開くと自動適用します。"
+  },
+  "afterAd": {
+    "message": "広告後に動画へ再適用します。"
+  },
+  "manualHint": {
+    "message": "次の動画または画質設定の保存まで手動選択を維持します。"
+  },
+  "levels": {
+    "message": "利用可能な画質を取得中です。"
+  },
+  "qualityError": {
+    "message": "画質のリクエストに失敗しました。再読み込みして確認してください。"
+  },
+  "requested": {
+    "message": "Premium をリクエスト済み・確認中"
+  },
+  "reduced": {
+    "message": "バッファリングのため画質を下げました。次の動画で元に戻します。"
+  },
+  "errorAuto": {
+    "message": "再生エラーのため自動画質に切り替えました。"
+  },
+  "bufferAuto": {
+    "message": "バッファリングが続くため、この動画は自動画質にします。"
+  }
+}

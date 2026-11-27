@@ -1,0 +1,200 @@
+{
+  "title": {
+    "message": "YouTube Quality Lock"
+  },
+  "description": {
+    "message": "Automatically request your preferred YouTube quality and reapply it when videos change."
+  },
+  "language": {
+    "message": "Language"
+  },
+  "system": {
+    "message": "Use Chrome language"
+  },
+  "tagline": {
+    "message": "Your preferred playback quality"
+  },
+  "enabled": {
+    "message": "Apply quality automatically"
+  },
+  "quality": {
+    "message": "Default quality"
+  },
+  "fallback": {
+    "message": "If unavailable, use the closest lower quality, or the lowest available."
+  },
+  "preferPremium": {
+    "message": "Prefer Premium quality"
+  },
+  "premiumHint": {
+    "message": "Prefer enhanced bitrate at the same resolution when available."
+  },
+  "profiles": {
+    "message": "Quality by FPS and Shorts"
+  },
+  "lowFps": {
+    "message": "Up to 30 fps"
+  },
+  "highFps": {
+    "message": "Above 30 fps"
+  },
+  "profileHint": {
+    "message": "Shorts overrides FPS settings, then the default applies. Unknown FPS uses the default."
+  },
+  "options": {
+    "message": "Automation, recovery and badge"
+  },
+  "enforce": {
+    "message": "Reapply when quality drops"
+  },
+  "respectManual": {
+    "message": "Keep manual changes until the next video"
+  },
+  "showBadge": {
+    "message": "Show current quality in the toolbar"
+  },
+  "recoveryOptions": {
+    "message": "On errors or repeated buffering"
+  },
+  "lower": {
+    "message": "Lower quality in steps, then use Auto"
+  },
+  "auto": {
+    "message": "YouTube Auto"
+  },
+  "disabled": {
+    "message": "Disabled"
+  },
+  "recoveryHint": {
+    "message": "Recovery starts after 3 stalls in 45 seconds or a 12-second wait. Errors switch to Auto. Manual choices are preserved."
+  },
+  "tabStatus": {
+    "message": "Current tab status"
+  },
+  "refresh": {
+    "message": "Refresh status"
+  },
+  "profile": {
+    "message": "Active profile"
+  },
+  "fps": {
+    "message": "Detected FPS"
+  },
+  "target": {
+    "message": "Target quality"
+  },
+  "current": {
+    "message": "Reported by player"
+  },
+  "premium": {
+    "message": "Premium status"
+  },
+  "frame": {
+    "message": "Video dimensions"
+  },
+  "saveHint": {
+    "message": "Saving quality settings resets manual and recovery modes and reapplies your preferences."
+  },
+  "save": {
+    "message": "Save and apply to YouTube"
+  },
+  "inherit": {
+    "message": "Use default"
+  },
+  "inheritFps": {
+    "message": "Use FPS rules or default"
+  },
+  "highest": {
+    "message": "Highest available"
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "waiting": {
+    "message": "Waiting for video"
+  },
+  "matched": {
+    "message": "Preferred quality active"
+  },
+  "applying": {
+    "message": "Quality requested. Checking playback…"
+  },
+  "ad": {
+    "message": "Ad playing"
+  },
+  "off": {
+    "message": "Automatic application off"
+  },
+  "unsupported": {
+    "message": "Quality control unavailable"
+  },
+  "manual": {
+    "message": "Keeping manual selection"
+  },
+  "recovery": {
+    "message": "Recovering playback"
+  },
+  "openTab": {
+    "message": "Open a YouTube video tab to see its status."
+  },
+  "connecting": {
+    "message": "Waiting for player connection"
+  },
+  "connectionError": {
+    "message": "Could not connect. Reload the YouTube tab."
+  },
+  "confirmed": {
+    "message": "Premium confirmed"
+  },
+  "standard": {
+    "message": "Standard quality"
+  },
+  "defaultProfile": {
+    "message": "Default · checking FPS"
+  },
+  "statusHint": {
+    "message": "Quality and dimensions may take a moment to update after a switch."
+  },
+  "loadError": {
+    "message": "Could not load settings. Reopen the popup."
+  },
+  "saved": {
+    "message": "Saved · YouTube tabs connected"
+  },
+  "nextVideo": {
+    "message": "Saved. Applies from the next video."
+  },
+  "savedRetry": {
+    "message": "Settings saved. Reload the YouTube tab to reconnect."
+  },
+  "saveError": {
+    "message": "Could not save. Reopen the popup and check your settings."
+  },
+  "openVideo": {
+    "message": "Automatically applies when a video opens."
+  },
+  "afterAd": {
+    "message": "Reapplies when the video resumes after the ad."
+  },
+  "manualHint": {
+    "message": "Manual quality stays until the next video or until you save quality settings."
+  },
+  "levels": {
+    "message": "Waiting for available quality levels."
+  },
+  "qualityError": {
+    "message": "Quality request failed. Reload and check again."
+  },
+  "requested": {
+    "message": "Premium requested. Awaiting confirmation."
+  },
+  "reduced": {
+    "message": "Quality reduced after buffering. Your preference resumes on the next video."
+  },
+  "errorAuto": {
+    "message": "Playback error. Switched to Auto."
+  },
+  "bufferAuto": {
+    "message": "Repeated buffering. Using Auto for this video."
+  }
+}

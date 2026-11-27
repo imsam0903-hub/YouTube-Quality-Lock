@@ -1,0 +1,200 @@
+{
+  "title": {
+    "message": "Kunci kualitas YouTube"
+  },
+  "description": {
+    "message": "Meminta kualitas YouTube pilihan Anda dan menerapkannya kembali saat video berganti."
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "system": {
+    "message": "Gunakan bahasa Chrome"
+  },
+  "tagline": {
+    "message": "Kualitas pemutaran pilihan Anda"
+  },
+  "enabled": {
+    "message": "Terapkan kualitas otomatis"
+  },
+  "quality": {
+    "message": "Kualitas default"
+  },
+  "fallback": {
+    "message": "Jika tidak tersedia, gunakan kualitas lebih rendah terdekat atau yang terendah."
+  },
+  "preferPremium": {
+    "message": "Utamakan kualitas Premium"
+  },
+  "premiumHint": {
+    "message": "Utamakan bitrate yang lebih tinggi pada resolusi yang sama jika tersedia."
+  },
+  "profiles": {
+    "message": "Kualitas menurut FPS dan Shorts"
+  },
+  "lowFps": {
+    "message": "Hingga 30 fps"
+  },
+  "highFps": {
+    "message": "Di atas 30 fps"
+  },
+  "profileHint": {
+    "message": "Urutan prioritas: Shorts, FPS, lalu default. Jika FPS belum diketahui, gunakan default."
+  },
+  "options": {
+    "message": "Otomatisasi, pemulihan, dan lencana"
+  },
+  "enforce": {
+    "message": "Terapkan kembali saat kualitas turun"
+  },
+  "respectManual": {
+    "message": "Pertahankan pilihan manual hingga video berikutnya"
+  },
+  "showBadge": {
+    "message": "Tampilkan kualitas saat ini di bilah alat"
+  },
+  "recoveryOptions": {
+    "message": "Saat terjadi kesalahan atau buffering berulang"
+  },
+  "lower": {
+    "message": "Turunkan bertahap, lalu gunakan otomatis"
+  },
+  "auto": {
+    "message": "Kualitas otomatis YouTube"
+  },
+  "disabled": {
+    "message": "Nonaktif"
+  },
+  "recoveryHint": {
+    "message": "Pemulihan dimulai setelah 3 kali tersendat dalam 45 detik atau menunggu 12 detik. Jika terjadi kesalahan, mode otomatis aktif. Pilihan manual tetap berlaku."
+  },
+  "tabStatus": {
+    "message": "Status tab saat ini"
+  },
+  "refresh": {
+    "message": "Muat ulang status"
+  },
+  "profile": {
+    "message": "Profil aktif"
+  },
+  "fps": {
+    "message": "FPS terdeteksi"
+  },
+  "target": {
+    "message": "Kualitas sasaran"
+  },
+  "current": {
+    "message": "Dilaporkan pemutar"
+  },
+  "premium": {
+    "message": "Status Premium"
+  },
+  "frame": {
+    "message": "Dimensi video"
+  },
+  "saveHint": {
+    "message": "Menyimpan kualitas akan mereset mode manual dan pemulihan serta menerapkan kembali preferensi."
+  },
+  "save": {
+    "message": "Simpan dan terapkan ke YouTube"
+  },
+  "inherit": {
+    "message": "Gunakan default"
+  },
+  "inheritFps": {
+    "message": "Aturan FPS atau default"
+  },
+  "highest": {
+    "message": "Tertinggi yang tersedia"
+  },
+  "checking": {
+    "message": "Memeriksa…"
+  },
+  "waiting": {
+    "message": "Menunggu video"
+  },
+  "matched": {
+    "message": "Kualitas pilihan aktif"
+  },
+  "applying": {
+    "message": "Kualitas telah diminta. Memeriksa…"
+  },
+  "ad": {
+    "message": "Iklan diputar"
+  },
+  "off": {
+    "message": "Penerapan otomatis nonaktif"
+  },
+  "unsupported": {
+    "message": "Kontrol kualitas tidak tersedia"
+  },
+  "manual": {
+    "message": "Pilihan manual dipertahankan"
+  },
+  "recovery": {
+    "message": "Memulihkan pemutaran"
+  },
+  "openTab": {
+    "message": "Buka tab video YouTube untuk melihat statusnya."
+  },
+  "connecting": {
+    "message": "Menunggu koneksi pemutar"
+  },
+  "connectionError": {
+    "message": "Gagal terhubung. Muat ulang tab YouTube."
+  },
+  "confirmed": {
+    "message": "Premium terkonfirmasi"
+  },
+  "standard": {
+    "message": "Kualitas standar"
+  },
+  "defaultProfile": {
+    "message": "Default · memeriksa FPS"
+  },
+  "statusHint": {
+    "message": "Kualitas dan dimensi mungkin perlu waktu untuk diperbarui."
+  },
+  "loadError": {
+    "message": "Gagal memuat pengaturan. Buka kembali panel."
+  },
+  "saved": {
+    "message": "Tersimpan · tab YouTube terhubung"
+  },
+  "nextVideo": {
+    "message": "Tersimpan. Berlaku mulai video berikutnya."
+  },
+  "savedRetry": {
+    "message": "Pengaturan tersimpan. Muat ulang tab YouTube untuk menyambungkan kembali."
+  },
+  "saveError": {
+    "message": "Gagal menyimpan. Buka kembali panel dan periksa pengaturan."
+  },
+  "openVideo": {
+    "message": "Diterapkan saat video dibuka."
+  },
+  "afterAd": {
+    "message": "Diterapkan kembali setelah iklan."
+  },
+  "manualHint": {
+    "message": "Pilihan manual berlaku hingga video berikutnya atau pengaturan kualitas disimpan."
+  },
+  "levels": {
+    "message": "Menunggu daftar kualitas yang tersedia."
+  },
+  "qualityError": {
+    "message": "Permintaan kualitas gagal. Muat ulang dan periksa lagi."
+  },
+  "requested": {
+    "message": "Premium diminta. Menunggu konfirmasi."
+  },
+  "reduced": {
+    "message": "Kualitas diturunkan karena buffering. Preferensi dipulihkan pada video berikutnya."
+  },
+  "errorAuto": {
+    "message": "Terjadi kesalahan pemutaran. Mode otomatis diaktifkan."
+  },
+  "bufferAuto": {
+    "message": "Buffering berulang. Mode otomatis digunakan untuk video ini."
+  }
+}

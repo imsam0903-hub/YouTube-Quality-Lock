@@ -1,0 +1,200 @@
+{
+  "title": {
+    "message": "Qualité fixe sur YouTube"
+  },
+  "description": {
+    "message": "Demande votre qualité préférée sur YouTube et la réapplique au changement de vidéo."
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "system": {
+    "message": "Utiliser la langue de Chrome"
+  },
+  "tagline": {
+    "message": "Votre qualité de lecture préférée"
+  },
+  "enabled": {
+    "message": "Appliquer la qualité automatiquement"
+  },
+  "quality": {
+    "message": "Qualité par défaut"
+  },
+  "fallback": {
+    "message": "Si elle est indisponible, la qualité inférieure la plus proche ou la plus basse est utilisée."
+  },
+  "preferPremium": {
+    "message": "Privilégier la qualité Premium"
+  },
+  "premiumHint": {
+    "message": "Privilégie le débit amélioré à résolution égale lorsqu’il est disponible."
+  },
+  "profiles": {
+    "message": "Qualité selon les FPS et les Shorts"
+  },
+  "lowFps": {
+    "message": "Jusqu’à 30 fps"
+  },
+  "highFps": {
+    "message": "Plus de 30 fps"
+  },
+  "profileHint": {
+    "message": "Priorité aux Shorts, puis aux FPS, puis au réglage par défaut. Si les FPS sont inconnus, le réglage par défaut s’applique."
+  },
+  "options": {
+    "message": "Automatisation, récupération et badge"
+  },
+  "enforce": {
+    "message": "Réappliquer si la qualité baisse"
+  },
+  "respectManual": {
+    "message": "Conserver le choix manuel jusqu’à la vidéo suivante"
+  },
+  "showBadge": {
+    "message": "Afficher la qualité dans la barre d’outils"
+  },
+  "recoveryOptions": {
+    "message": "En cas d’erreur ou de mises en mémoire tampon répétées"
+  },
+  "lower": {
+    "message": "Réduire par paliers, puis passer en automatique"
+  },
+  "auto": {
+    "message": "Qualité automatique de YouTube"
+  },
+  "disabled": {
+    "message": "Désactivé"
+  },
+  "recoveryHint": {
+    "message": "Intervient après 3 blocages en 45 s ou 12 s d’attente. Une erreur active le mode automatique. Le choix manuel est conservé."
+  },
+  "tabStatus": {
+    "message": "État de l’onglet actif"
+  },
+  "refresh": {
+    "message": "Actualiser l’état"
+  },
+  "profile": {
+    "message": "Profil actif"
+  },
+  "fps": {
+    "message": "FPS détectés"
+  },
+  "target": {
+    "message": "Qualité cible"
+  },
+  "current": {
+    "message": "Valeur du lecteur"
+  },
+  "premium": {
+    "message": "État Premium"
+  },
+  "frame": {
+    "message": "Dimensions de la vidéo"
+  },
+  "saveHint": {
+    "message": "Enregistrer la qualité réinitialise les modes manuel et de récupération et réapplique vos préférences."
+  },
+  "save": {
+    "message": "Enregistrer et appliquer à YouTube"
+  },
+  "inherit": {
+    "message": "Réglage par défaut"
+  },
+  "inheritFps": {
+    "message": "Réglage FPS ou par défaut"
+  },
+  "highest": {
+    "message": "Meilleure disponible"
+  },
+  "checking": {
+    "message": "Vérification…"
+  },
+  "waiting": {
+    "message": "En attente de la vidéo"
+  },
+  "matched": {
+    "message": "Qualité souhaitée active"
+  },
+  "applying": {
+    "message": "Qualité demandée. Vérification…"
+  },
+  "ad": {
+    "message": "Publicité en cours"
+  },
+  "off": {
+    "message": "Application automatique désactivée"
+  },
+  "unsupported": {
+    "message": "Contrôle de qualité indisponible"
+  },
+  "manual": {
+    "message": "Choix manuel conservé"
+  },
+  "recovery": {
+    "message": "Récupération de la lecture"
+  },
+  "openTab": {
+    "message": "Ouvrez un onglet vidéo YouTube pour voir son état."
+  },
+  "connecting": {
+    "message": "En attente du lecteur"
+  },
+  "connectionError": {
+    "message": "Connexion impossible. Rechargez l’onglet YouTube."
+  },
+  "confirmed": {
+    "message": "Premium confirmé"
+  },
+  "standard": {
+    "message": "Qualité standard"
+  },
+  "defaultProfile": {
+    "message": "Par défaut · vérification des FPS"
+  },
+  "statusHint": {
+    "message": "La qualité et les dimensions peuvent mettre un moment à se mettre à jour."
+  },
+  "loadError": {
+    "message": "Impossible de charger les réglages. Rouvrez le panneau."
+  },
+  "saved": {
+    "message": "Enregistré · onglets YouTube connectés"
+  },
+  "nextVideo": {
+    "message": "Enregistré. S’appliquera à la prochaine vidéo."
+  },
+  "savedRetry": {
+    "message": "Réglages enregistrés. Rechargez l’onglet YouTube pour le reconnecter."
+  },
+  "saveError": {
+    "message": "Échec de l’enregistrement. Rouvrez le panneau et vérifiez les réglages."
+  },
+  "openVideo": {
+    "message": "S’applique à l’ouverture d’une vidéo."
+  },
+  "afterAd": {
+    "message": "Se réapplique après la publicité."
+  },
+  "manualHint": {
+    "message": "Le choix manuel reste actif jusqu’à la prochaine vidéo ou à l’enregistrement des réglages."
+  },
+  "levels": {
+    "message": "En attente des qualités disponibles."
+  },
+  "qualityError": {
+    "message": "Échec de la demande de qualité. Rechargez et réessayez."
+  },
+  "requested": {
+    "message": "Premium demandé. En attente de confirmation."
+  },
+  "reduced": {
+    "message": "Qualité réduite après des blocages. Votre choix reprendra à la prochaine vidéo."
+  },
+  "errorAuto": {
+    "message": "Erreur de lecture. Passage en mode automatique."
+  },
+  "bufferAuto": {
+    "message": "Blocages répétés. Qualité automatique pour cette vidéo."
+  }
+}

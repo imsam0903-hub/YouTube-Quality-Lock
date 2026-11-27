@@ -1,0 +1,200 @@
+{
+  "title": {
+    "message": "YouTube 画质锁定"
+  },
+  "description": {
+    "message": "自动请求首选 YouTube 画质，并在切换视频时重新应用。"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "system": {
+    "message": "跟随 Chrome 语言"
+  },
+  "tagline": {
+    "message": "以首选画质播放"
+  },
+  "enabled": {
+    "message": "自动应用画质"
+  },
+  "quality": {
+    "message": "默认画质"
+  },
+  "fallback": {
+    "message": "若不可用，选择最接近的较低画质；若没有，则选最低画质。"
+  },
+  "preferPremium": {
+    "message": "优先选择 Premium 画质"
+  },
+  "premiumHint": {
+    "message": "同一分辨率下优先请求可用的高码率版本。"
+  },
+  "profiles": {
+    "message": "按帧率和 Shorts 设置画质"
+  },
+  "lowFps": {
+    "message": "不超过 30 fps"
+  },
+  "highFps": {
+    "message": "超过 30 fps"
+  },
+  "profileHint": {
+    "message": "优先顺序为 Shorts、帧率、默认设置。帧率未知时使用默认设置。"
+  },
+  "options": {
+    "message": "自动应用、恢复和徽章"
+  },
+  "enforce": {
+    "message": "画质下降时重新应用"
+  },
+  "respectManual": {
+    "message": "保留手动选择直到下个视频"
+  },
+  "showBadge": {
+    "message": "在工具栏显示当前画质"
+  },
+  "recoveryOptions": {
+    "message": "出错或反复缓冲时"
+  },
+  "lower": {
+    "message": "逐级降低，再切换为自动"
+  },
+  "auto": {
+    "message": "YouTube 自动画质"
+  },
+  "disabled": {
+    "message": "停用"
+  },
+  "recoveryHint": {
+    "message": "45 秒内缓冲 3 次或等待 12 秒后尝试恢复。出错时切换为自动，保留手动选择。"
+  },
+  "tabStatus": {
+    "message": "当前标签页状态"
+  },
+  "refresh": {
+    "message": "刷新状态"
+  },
+  "profile": {
+    "message": "当前配置"
+  },
+  "fps": {
+    "message": "检测到的帧率"
+  },
+  "target": {
+    "message": "目标画质"
+  },
+  "current": {
+    "message": "播放器报告值"
+  },
+  "premium": {
+    "message": "Premium 状态"
+  },
+  "frame": {
+    "message": "视频尺寸"
+  },
+  "saveHint": {
+    "message": "保存画质设置会重置手动和恢复模式，并重新应用首选设置。"
+  },
+  "save": {
+    "message": "保存并应用到 YouTube"
+  },
+  "inherit": {
+    "message": "使用默认设置"
+  },
+  "inheritFps": {
+    "message": "使用帧率规则或默认设置"
+  },
+  "highest": {
+    "message": "可用最高画质"
+  },
+  "checking": {
+    "message": "正在检查…"
+  },
+  "waiting": {
+    "message": "等待视频"
+  },
+  "matched": {
+    "message": "首选画质已生效"
+  },
+  "applying": {
+    "message": "已请求画质，正在确认…"
+  },
+  "ad": {
+    "message": "正在播放广告"
+  },
+  "off": {
+    "message": "自动应用已关闭"
+  },
+  "unsupported": {
+    "message": "画质控制不可用"
+  },
+  "manual": {
+    "message": "保留手动选择"
+  },
+  "recovery": {
+    "message": "正在恢复播放"
+  },
+  "openTab": {
+    "message": "打开 YouTube 视频标签页即可查看状态。"
+  },
+  "connecting": {
+    "message": "等待连接播放器"
+  },
+  "connectionError": {
+    "message": "连接失败。请刷新 YouTube 标签页。"
+  },
+  "confirmed": {
+    "message": "已确认 Premium"
+  },
+  "standard": {
+    "message": "标准画质"
+  },
+  "defaultProfile": {
+    "message": "默认 · 检测帧率中"
+  },
+  "statusHint": {
+    "message": "切换后画质和尺寸可能稍后更新。"
+  },
+  "loadError": {
+    "message": "无法加载设置。请重新打开弹窗。"
+  },
+  "saved": {
+    "message": "已保存 · 已连接的 YouTube 标签页"
+  },
+  "nextVideo": {
+    "message": "已保存，将从下个视频开始应用。"
+  },
+  "savedRetry": {
+    "message": "设置已保存。请刷新 YouTube 标签页以重新连接。"
+  },
+  "saveError": {
+    "message": "保存失败。请重新打开弹窗并检查设置。"
+  },
+  "openVideo": {
+    "message": "打开视频时自动应用。"
+  },
+  "afterAd": {
+    "message": "广告结束后重新应用。"
+  },
+  "manualHint": {
+    "message": "手动画质将保留到下个视频或保存画质设置时。"
+  },
+  "levels": {
+    "message": "正在等待可用画质列表。"
+  },
+  "qualityError": {
+    "message": "画质请求失败。请刷新后重试。"
+  },
+  "requested": {
+    "message": "已请求 Premium，正在确认"
+  },
+  "reduced": {
+    "message": "因缓冲已降低画质，将在下个视频恢复。"
+  },
+  "errorAuto": {
+    "message": "因播放错误已切换为自动。"
+  },
+  "bufferAuto": {
+    "message": "因反复缓冲，本视频已切换为自动。"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "title": {
+    "message": "Calitate fixă pe YouTube"
+  },
+  "description": {
+    "message": "Solicită calitatea preferată pe YouTube și o reaplică la schimbarea videoclipului."
+  },
+  "language": {
+    "message": "Limbă"
+  },
+  "system": {
+    "message": "Folosește limba Chrome"
+  },
+  "tagline": {
+    "message": "Calitatea de redare preferată"
+  },
+  "enabled": {
+    "message": "Aplică automat calitatea"
+  },
+  "quality": {
+    "message": "Calitate implicită"
+  },
+  "fallback": {
+    "message": "Dacă lipsește, se folosește cea mai apropiată calitate inferioară sau cea minimă disponibilă."
+  },
+  "preferPremium": {
+    "message": "Preferă calitatea Premium"
+  },
+  "premiumHint": {
+    "message": "Preferă rata de biți îmbunătățită la aceeași rezoluție, dacă este disponibilă."
+  },
+  "profiles": {
+    "message": "Calitate după FPS și Shorts"
+  },
+  "lowFps": {
+    "message": "Până la 30 fps"
+  },
+  "highFps": {
+    "message": "Peste 30 fps"
+  },
+  "profileHint": {
+    "message": "Ordine: Shorts, FPS, setarea implicită. Dacă FPS este necunoscut, se aplică setarea implicită."
+  },
+  "options": {
+    "message": "Automatizare, recuperare și insignă"
+  },
+  "enforce": {
+    "message": "Reaplică dacă scade calitatea"
+  },
+  "respectManual": {
+    "message": "Păstrează alegerea manuală până la următorul videoclip"
+  },
+  "showBadge": {
+    "message": "Arată calitatea în bara de instrumente"
+  },
+  "recoveryOptions": {
+    "message": "La erori sau întreruperi repetate"
+  },
+  "lower": {
+    "message": "Redu treptat, apoi treci pe automat"
+  },
+  "auto": {
+    "message": "Calitate automată YouTube"
+  },
+  "disabled": {
+    "message": "Dezactivat"
+  },
+  "recoveryHint": {
+    "message": "Intervine după 3 întreruperi în 45 s sau 12 s de așteptare. Erorile activează modul automat. Alegerea manuală se păstrează."
+  },
+  "tabStatus": {
+    "message": "Starea filei active"
+  },
+  "refresh": {
+    "message": "Actualizează starea"
+  },
+  "profile": {
+    "message": "Profil activ"
+  },
+  "fps": {
+    "message": "FPS detectat"
+  },
+  "target": {
+    "message": "Calitate țintă"
+  },
+  "current": {
+    "message": "Raportat de player"
+  },
+  "premium": {
+    "message": "Stare Premium"
+  },
+  "frame": {
+    "message": "Dimensiuni video"
+  },
+  "saveHint": {
+    "message": "Salvarea calității resetează modurile manual și de recuperare și reaplică preferințele."
+  },
+  "save": {
+    "message": "Salvează și aplică pe YouTube"
+  },
+  "inherit": {
+    "message": "Folosește valoarea implicită"
+  },
+  "inheritFps": {
+    "message": "Regula FPS sau implicită"
+  },
+  "highest": {
+    "message": "Cea mai bună disponibilă"
+  },
+  "checking": {
+    "message": "Se verifică…"
+  },
+  "waiting": {
+    "message": "Se așteaptă videoclipul"
+  },
+  "matched": {
+    "message": "Calitatea preferată este activă"
+  },
+  "applying": {
+    "message": "Calitate solicitată. Se verifică…"
+  },
+  "ad": {
+    "message": "Reclamă în curs"
+  },
+  "off": {
+    "message": "Aplicare automată dezactivată"
+  },
+  "unsupported": {
+    "message": "Controlul calității este indisponibil"
+  },
+  "manual": {
+    "message": "Alegere manuală păstrată"
+  },
+  "recovery": {
+    "message": "Se restabilește redarea"
+  },
+  "openTab": {
+    "message": "Deschide un videoclip YouTube pentru a vedea starea."
+  },
+  "connecting": {
+    "message": "Se așteaptă conectarea la player"
+  },
+  "connectionError": {
+    "message": "Conectare eșuată. Reîncarcă fila YouTube."
+  },
+  "confirmed": {
+    "message": "Premium confirmat"
+  },
+  "standard": {
+    "message": "Calitate standard"
+  },
+  "defaultProfile": {
+    "message": "Implicit · se verifică FPS"
+  },
+  "statusHint": {
+    "message": "Calitatea și dimensiunile se pot actualiza cu întârziere."
+  },
+  "loadError": {
+    "message": "Setările nu s-au încărcat. Redeschide panoul."
+  },
+  "saved": {
+    "message": "Salvat · file YouTube conectate"
+  },
+  "nextVideo": {
+    "message": "Salvat. Se aplică de la următorul videoclip."
+  },
+  "savedRetry": {
+    "message": "Setări salvate. Reîncarcă fila YouTube pentru reconectare."
+  },
+  "saveError": {
+    "message": "Salvarea a eșuat. Redeschide panoul și verifică setările."
+  },
+  "openVideo": {
+    "message": "Se aplică la deschiderea unui videoclip."
+  },
+  "afterAd": {
+    "message": "Se reaplică după reclamă."
+  },
+  "manualHint": {
+    "message": "Alegerea manuală rămâne până la următorul videoclip sau până salvezi setările."
+  },
+  "levels": {
+    "message": "Se așteaptă lista calităților disponibile."
+  },
+  "qualityError": {
+    "message": "Solicitarea calității a eșuat. Reîncarcă și verifică din nou."
+  },
+  "requested": {
+    "message": "Premium solicitat. Se așteaptă confirmarea."
+  },
+  "reduced": {
+    "message": "Calitatea a fost redusă după întreruperi. Preferința revine la următorul videoclip."
+  },
+  "errorAuto": {
+    "message": "Eroare de redare. S-a activat modul automat."
+  },
+  "bufferAuto": {
+    "message": "Întreruperi repetate. Calitate automată pentru acest videoclip."
+  }
+}

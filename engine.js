@@ -19,8 +19,8 @@
     const levels=read(()=>player.getAvailableQualityLevels(),[]),current=read(()=>player.getPlaybackQuality(),'');
     const base=cap||target.split(':')[0]||current;
     const next=!fatal&&settings.recovery==='lower'?C.lower(levels,base):null;
-    if(next){cap=next;recoveryReason='반복 버퍼링으로 '+C.label(next)+'까지 낮췄습니다. 다음 영상에서 원래 설정으로 돌아갑니다.';}
-    else {recoveryAuto=true;recoveryReason=fatal?'재생 오류가 감지되어 화질 고정을 해제했습니다. 오류가 계속되면 페이지를 새로고침해 주세요.':'버퍼링이 계속되어 이 영상은 유튜브 자동 화질로 전환합니다.';}
+    if(next){cap=next;recoveryReason='reduced';}
+    else {recoveryAuto=true;recoveryReason=fatal?'errorAuto':'bufferAuto';}
     recoverAt=Date.now();waits=[];waitingAt=0;target='';autoApplied=false;tick();
   }
   const handlers={
@@ -46,32 +46,32 @@
     if(!fpsSample||media-fpsSample.media>=1||media<fpsSample.media)fpsSample={frames,media};
   }
   function tick(){
-    if(!settings)return;const p=findPlayer();if(!p){attach(null);player=null;publish({state:'waiting',reason:'영상을 열면 자동 적용됩니다.'});return;}
+    if(!settings)return;const p=findPlayer();if(!p){attach(null);player=null;publish({state:'waiting',reason:'openVideo'});return;}
     const id=read(()=>p.getVideoData().video_id,'')||location.pathname+location.search;
     const changedPlayer=p!==player;player=p;
     if(id!==key){key=id;reset();}else if(changedPlayer){target='';lastAttempt=-Infinity;autoApplied=false;}
     video=p.querySelector('video');attach(video);
-    if(inAd()){adWas=true;target='';lastAttempt=-Infinity;autoApplied=false;waits=[];waitingAt=0;publish({state:'ad',reason:'광고 종료 후 본영상에 다시 적용합니다.'});return;}
+    if(inAd()){adWas=true;target='';lastAttempt=-Infinity;autoApplied=false;waits=[];waitingAt=0;publish({state:'ad',reason:'afterAd'});return;}
     if(adWas){adWas=false;fps=0;fpsSample=null;waits=[];waitingAt=0;}
     let levels=read(()=>p.getAvailableQualityLevels(),[]);if(!Array.isArray(levels))levels=[];
     const current=read(()=>p.getPlaybackQuality(),''),currentLabel=String(read(()=>p.getPlaybackQualityLabel(),''));
     const data=read(()=>p.getAvailableQualityData(),[]);detectFps(data);
     const choice=C.profile(settings,location.pathname.startsWith('/shorts/'),fps);
     const common={current,currentLabel,width:video?.videoWidth||0,height:video?.videoHeight||0,fps,profile:choice.profile,levels:levels.filter(q=>Object.hasOwn(C.heights,q))};
-    if(manual&&settings.respectManual&&settings.enabled){publish({...common,state:'manual',target:current,premium:C.isPremium(currentLabel)?'confirmed':'off',reason:'수동으로 선택한 화질을 유지합니다. 다음 영상 또는 저장 버튼을 누르면 자동 설정을 다시 적용합니다.'});return;}
+    if(manual&&settings.respectManual&&settings.enabled){publish({...common,state:'manual',target:current,premium:C.isPremium(currentLabel)?'confirmed':'off',reason:'manualHint'});return;}
     if(video?.error&&settings.enabled&&choice.quality!=='auto'&&settings.recovery!=='off'&&!recoveryAuto){recover(true);return;}
     if(waitingAt&&Date.now()-waitingAt>=12000&&!video?.paused&&!video?.seeking){recover();}
     const auto=!settings.enabled||choice.quality==='auto'||recoveryAuto;
     if(auto){
       if(!autoApplied&&(settings.enabled||touched)){
         try{if(typeof p.setPlaybackQualityRange!=='function')throw Error();p.setPlaybackQualityRange('auto','auto');p.setPlaybackQuality?.('auto');autoApplied=true;touched=false;}
-        catch{publish({...common,state:'unsupported',reason:'플레이어의 화질 제어 기능을 사용할 수 없습니다.'});return;}
+        catch{publish({...common,state:'unsupported',reason:'unsupported'});return;}
       }
       publish({...common,state:!settings.enabled?'off':recoveryAuto?'recovery':'auto',target:'auto',premium:'off',reason:recoveryReason});return;
     }
     let selected=C.choose(levels,choice.quality);
     if(cap&&selected&&C.heights[selected]>C.heights[cap])selected=C.choose(levels,cap);
-    if(!selected){publish({...common,state:'waiting',reason:'제공 화질 목록을 기다리는 중입니다.'});return;}
+    if(!selected){publish({...common,state:'waiting',reason:'levels'});return;}
     const chosen=C.variant(data,selected,settings.preferPremium&&!cap);
     const wantsPremium=!!(chosen&&(C.isPremium(chosen.qualityLabel)||chosen.paygatedQualityDetails));
     const confirmed=C.isPremium(currentLabel)&&current===selected;
@@ -86,7 +86,7 @@
     }
     publish({...common,state:error?'unsupported':cap?'recovery':matched?'matched':'applying',target:selected,
       premium:!settings.preferPremium||cap?'off':wantsPremium?(confirmed?'confirmed':'requested'):'unavailable',
-      reason:error?'화질 제어 요청에 실패했습니다. 새로고침 후 다시 확인해 주세요.':recoveryReason|| (wantsPremium&&!confirmed?'Premium 화질을 요청했습니다. 실제 적용 여부를 확인 중입니다.':'')});
+      reason:error?'qualityError':recoveryReason|| (wantsPremium&&!confirmed?'requested':'')});
   }
   function onQualityClick(e){
     if(!e.isTrusted||!settings?.enabled||!settings.respectManual||!player||inAd())return;
@@ -95,7 +95,7 @@
     const menu=row.closest?.('.ytp-quality-menu');
     const siblings=row.parentElement?.querySelectorAll?.('.ytp-menuitem-label')||[];
     const qualityList=!!menu||[...siblings].filter(x=>/^\d{3,4}p/.test(x.textContent?.trim()||'')).length>=2;
-    if(qualityList&&(/^(\d{3,4}p|auto(?:matic)?\b|자동)/i.test(label))){manual=true;waits=[];waitingAt=0;}
+    if(qualityList&&(/^(\d{3,4}p|auto|automático|automática|automatisch|otomatis|自動|自动|자동)/i.test(label))){manual=true;waits=[];waitingAt=0;}
   }
   document.addEventListener('click',onQualityClick,true);
   document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')onQualityClick(e);},true);

@@ -18,7 +18,7 @@
   function profile(s,isShort,fps) {
     if(isShort&&s.shortsQuality!=='inherit')return {quality:s.shortsQuality,profile:'Shorts'};
     const k=fps>30?'quality60':fps>0?'quality30':null;
-    return {quality:k&&s[k]!=='inherit'?s[k]:s.quality,profile:k?(fps>30?'50/60fps':'30fps 이하'):'기본 · FPS 확인 중'};
+    return {quality:k&&s[k]!=='inherit'?s[k]:s.quality,profile:k?(fps>30?'highFps':'lowFps'):'defaultProfile'};
   }
   function lower(levels,current) {return choose((levels||[]).filter(q=>heights[q]<heights[current]),'highest');}
   function label(q) {return q==='highest'?'사용 가능한 최고 화질':q==='auto'?'유튜브 자동':q==='highres'?'최고 해상도 (8K 이상)':heights[q]?heights[q]+'p':'확인 중';}
