@@ -1,0 +1,2 @@
+a356ca988b5aee64cd96e3ce06aa73c9fb329cbcaaebfb57d08b00bc8db1d210  YouTube-Quality-Lock-v1.3.0-install.zip
+0b8fb0ad849b8361b01352998cc191562f2e00b9f51dddec974c32d7e3227169  YouTube-Quality-Lock-v1.3.0-source.zip

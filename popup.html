@@ -1,33 +1,178 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-msg="title">유튜브 화질 고정</title><link rel="stylesheet" href="popup.css"></head>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-msg="title">유튜브 화질 고정</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
 <body>
-<header><span class="logo" aria-hidden="true">▶</span><div class="brand"><h1 data-msg="title">유튜브 화질 고정</h1><p data-msg="tagline">원하는 화질을 간편하게</p></div><span class="version">v1.3.0</span></header>
-<main>
-<div class="card language"><label for="language"><span aria-hidden="true">🌐</span> <span data-msg="language">언어</span><span id="languageCue" lang="en"> / Language</span></label><select id="language"></select></div><div class="card primary">
-<label class="toggle enabled-row"><span data-msg="enabled">자동 화질 적용</span><input id="enabled" type="checkbox" checked></label>
-<label for="quality" class="caption" data-msg="quality">기본 선호 화질</label><select id="quality"></select>
-<p class="hint" data-msg="fallback">선택한 화질이 없으면 그 이하에서 가장 높은 화질을 적용합니다.</p>
-<div class="divider"></div>
-<label class="toggle"><span data-msg="preferPremium">Premium 화질 우선</span><input id="preferPremium" type="checkbox" checked></label>
-<p class="hint" data-msg="premiumHint">이용 가능한 같은 해상도의 향상된 비트 전송률을 우선 요청합니다.</p>
-</div>
-<details class="card"><summary><span data-msg="profiles">FPS · Shorts별 화질 설정</span><span class="chevron" aria-hidden="true">⌄</span></summary>
-<div class="details-body"><div class="profile-grid"><div><label class="caption" for="quality30" data-msg="lowFps">30fps 이하</label><select id="quality30"></select></div><div><label class="caption" for="quality60" data-msg="highFps">30fps 초과</label><select id="quality60"></select></div></div>
-<label class="caption" for="shortsQuality">Shorts</label><select id="shortsQuality"></select>
-<p class="hint" data-msg="profileHint">Shorts → FPS별 → 기본 설정 순으로 적용합니다. FPS 확인 전에는 기본 설정을 사용합니다.</p></div>
-</details>
-<details class="card"><summary><span data-msg="options">자동 적용 · 복구 · 배지 옵션</span><span class="chevron" aria-hidden="true">⌄</span></summary>
-<div class="details-body">
-<label class="toggle"><span data-msg="enforce">화질이 내려가면 다시 적용</span><input id="enforce" type="checkbox" checked></label>
-<label class="toggle"><span data-msg="respectManual">직접 바꾼 화질은 다음 영상까지 유지</span><input id="respectManual" type="checkbox" checked></label>
-<label class="toggle"><span data-msg="showBadge">툴바에 현재 화질 표시</span><input id="showBadge" type="checkbox" checked></label>
-<label class="caption" for="recovery" data-msg="recoveryOptions">재생 오류 · 반복 버퍼링 대응</label>
-<select id="recovery"><option value="lower" data-msg="lower">단계적으로 낮춤 → 계속되면 자동 화질</option><option value="auto" data-msg="auto">유튜브 자동 화질</option><option value="off" data-msg="disabled">사용하지 않음</option></select>
-<p class="hint" data-msg="recoveryHint">45초 내 버퍼링 3회 또는 12초 대기 시 복구합니다. 재생 오류 시 자동 화질로 전환합니다. 수동 선택 중에는 변경하지 않습니다.</p>
-</div></details>
-<section class="card status-card" aria-live="polite"><div class="status-heading"><span class="dot"></span><h2 data-msg="tabStatus">현재 탭 상태</h2><button id="refresh" aria-label="상태 새로고침">↻</button></div><p id="state" data-msg="checking">확인 중</p>
-<dl><dt data-msg="profile">적용 프로필</dt><dd id="profile">—</dd><dt data-msg="fps">확인 FPS</dt><dd id="fps">—</dd><dt data-msg="target">적용 목표</dt><dd id="target">—</dd><dt data-msg="current">플레이어 보고</dt><dd id="current">—</dd><dt data-msg="premium">Premium 상태</dt><dd id="premium">—</dd><dt data-msg="frame">영상 크기</dt><dd id="frame">—</dd></dl><p id="detail" class="hint"></p></section>
-<p class="footer-note" data-msg="saveHint">화질 설정을 저장하면 수동 선택과 복구 상태를 해제하고 다시 적용합니다.</p>
-</main>
-<div class="actions"><button id="save" data-msg="save">저장하고 유튜브에 적용</button><p id="notice" role="status" aria-live="polite"></p></div>
-<script src="core.js"></script><script src="locale.js"></script><script src="popup.js"></script></body></html>
+  <header class="header">
+    <div class="logo" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5.14v14l11-7-11-7z"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <div class="title-row">
+        <h1 data-msg="title">유튜브 화질 고정</h1>
+        <span class="version" id="version">v1.3.0</span>
+      </div>
+      <p class="tagline" data-msg="tagline">원하는 화질을 간편하게</p>
+    </div>
+    <label class="lang-picker" for="language" id="languageLabel">
+      <svg class="lang-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <select id="language" aria-label="언어 / Language"></select>
+    </label>
+  </header>
+
+  <main>
+    <section class="card status-card" aria-live="polite">
+      <div class="status-top">
+        <div class="status-meta">
+          <span class="section-label" data-msg="tabStatus">현재 탭 상태</span>
+          <div class="status-pill" id="statusPill" data-state="checking">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="state" data-msg="checking">확인 중</span>
+          </div>
+        </div>
+        <button type="button" id="refresh" class="icon-btn" aria-label="상태 새로고침" title="상태 새로고침">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <dl class="metrics" id="metrics">
+        <div class="metric">
+          <dt data-msg="target">적용 목표</dt>
+          <dd id="target">—</dd>
+        </div>
+        <div class="metric">
+          <dt data-msg="current">플레이어 보고</dt>
+          <dd id="current">—</dd>
+        </div>
+        <div class="metric">
+          <dt data-msg="profile">적용 프로필</dt>
+          <dd id="profile">—</dd>
+        </div>
+        <div class="metric">
+          <dt data-msg="fps">확인 FPS</dt>
+          <dd id="fps">—</dd>
+        </div>
+        <div class="metric">
+          <dt data-msg="premium">Premium 상태</dt>
+          <dd id="premium">—</dd>
+        </div>
+        <div class="metric">
+          <dt data-msg="frame">영상 크기</dt>
+          <dd id="frame">—</dd>
+        </div>
+      </dl>
+      <p id="detail" class="hint status-detail"></p>
+    </section>
+
+    <section class="card primary">
+      <label class="toggle enabled-row">
+        <span data-msg="enabled">자동 화질 적용</span>
+        <input id="enabled" class="switch" type="checkbox" checked>
+      </label>
+
+      <div id="qualityControls" class="dependent-group">
+        <div class="divider"></div>
+        <label for="quality" class="caption" data-msg="quality">기본 선호 화질</label>
+        <select id="quality"></select>
+        <p class="hint" data-msg="fallback">선택한 화질이 없으면 그 이하에서 가장 높은 화질을 적용합니다.</p>
+
+        <div class="divider"></div>
+        <label class="toggle">
+          <span data-msg="preferPremium">Premium 화질 우선</span>
+          <input id="preferPremium" class="switch" type="checkbox" checked>
+        </label>
+        <p class="hint" data-msg="premiumHint">이용 가능한 같은 해상도의 향상된 비트 전송률을 우선 요청합니다.</p>
+      </div>
+    </section>
+
+    <details class="card accordion" id="profilesAccordion">
+      <summary>
+        <span class="summary-title">
+          <span data-msg="profiles">FPS · Shorts별 화질 설정</span>
+          <span class="active-dot" id="profilesDot" hidden aria-hidden="true"></span>
+        </span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </summary>
+      <div class="details-body dependent-group" id="profilesControls">
+        <div class="profile-grid">
+          <div>
+            <label class="caption" for="quality30" data-msg="lowFps">30fps 이하</label>
+            <select id="quality30"></select>
+          </div>
+          <div>
+            <label class="caption" for="quality60" data-msg="highFps">30fps 초과</label>
+            <select id="quality60"></select>
+          </div>
+        </div>
+        <label class="caption" for="shortsQuality">Shorts</label>
+        <select id="shortsQuality"></select>
+        <p class="hint" data-msg="profileHint">Shorts → FPS별 → 기본 설정 순으로 적용합니다. FPS 확인 전에는 기본 설정을 사용합니다.</p>
+      </div>
+    </details>
+
+    <details class="card accordion">
+      <summary>
+        <span class="summary-title">
+          <span data-msg="options">자동 적용 · 복구 · 배지 옵션</span>
+        </span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </summary>
+      <div class="details-body">
+        <div class="dependent-group" id="behaviorControls">
+          <label class="toggle">
+            <span data-msg="enforce">화질이 내려가면 다시 적용</span>
+            <input id="enforce" class="switch" type="checkbox" checked>
+          </label>
+          <label class="toggle">
+            <span data-msg="respectManual">직접 바꾼 화질은 다음 영상까지 유지</span>
+            <input id="respectManual" class="switch" type="checkbox" checked>
+          </label>
+          <label class="caption" for="recovery" data-msg="recoveryOptions">재생 오류 · 반복 버퍼링 대응</label>
+          <select id="recovery">
+            <option value="lower" data-msg="lower">단계적으로 낮춤 → 계속되면 자동 화질</option>
+            <option value="auto" data-msg="auto">유튜브 자동 화질</option>
+            <option value="off" data-msg="disabled">사용하지 않음</option>
+          </select>
+          <p class="hint" data-msg="recoveryHint">45초 내 버퍼링 3회 또는 12초 대기 시 복구합니다. 재생 오류 시 자동 화질로 전환합니다. 수동 선택 중에는 변경하지 않습니다.</p>
+          <div class="divider"></div>
+        </div>
+        <label class="toggle">
+          <span data-msg="showBadge">툴바에 현재 화질 표시</span>
+          <input id="showBadge" class="switch" type="checkbox" checked>
+        </label>
+      </div>
+    </details>
+
+    <p class="footer-note" data-msg="saveHint">화질 설정을 저장하면 수동 선택과 복구 상태를 해제하고 다시 적용합니다.</p>
+  </main>
+
+  <footer class="actions">
+    <button type="button" id="save">
+      <span class="dirty-dot" id="dirtyDot" hidden aria-hidden="true"></span>
+      <span data-msg="save">저장하고 유튜브에 적용</span>
+    </button>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="locale.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
