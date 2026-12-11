@@ -9,6 +9,7 @@
 
   let settings = null;
   let player = null;
+  let contentPlayer = null;
   let video = null;
   let key = '';
   let target = '';
@@ -26,6 +27,8 @@
   let fpsSample = null;
   let attached = null;
   let adWas = false;
+  let contentReady = false;
+  const identifiedPlayers = new WeakSet();
   let lastStatus = '';
   let lastPublished = 0;
   let lastSeek = -Infinity;
@@ -45,22 +48,25 @@
     return rect.width > 0 && rect.height > 0;
   }
 
-  function findPlayer() {
-    const isShort = location.pathname.startsWith('/shorts/');
-    const activeReel = document.querySelector('ytd-reel-video-renderer[is-active]');
-    if (activeReel) {
-      const reelPlayer = activeReel.querySelector('#shorts-player, #movie_player, .html5-video-player');
-      if (reelPlayer && isVisiblePlayer(reelPlayer)) return reelPlayer;
-    }
+  function findPlayer(isShort) {
+    // A previous route's player can remain visible during a SPA transition.
+    // Do not choose a Shorts reel on a regular watch route.
     const selectors = isShort
-      ? '#shorts-player, .html5-video-player, #movie_player, #player'
-      : '#movie_player, #shorts-player, #player, .html5-video-player';
-    const ps = [...document.querySelectorAll(selectors)];
-    return (
-      ps.find(p => typeof p.getAvailableQualityLevels === 'function' && isVisiblePlayer(p)) ||
-      ps.find(p => p.querySelector('video') && isVisiblePlayer(p)) ||
-      null
-    );
+      ? ['ytd-reel-video-renderer[is-active] #shorts-player',
+        'ytd-reel-video-renderer[is-active] .html5-video-player',
+        'ytd-reel-video-renderer[is-active] #movie_player', '#shorts-player']
+      : ['#movie_player', '#player', '.html5-video-player'];
+    for (const selector of selectors) {
+      for (const p of document.querySelectorAll(selector)) {
+        if (!isVisiblePlayer(p)) continue;
+        if (!isShort && p.closest?.('ytd-reel-video-renderer, ytd-shorts')) continue;
+        if (isShort && p.closest?.('ytd-reel-video-renderer:not([is-active])')) continue;
+        if (typeof p.getAvailableQualityLevels === 'function' || p.querySelector('video')) {
+          return p;
+        }
+      }
+    }
+    return null;
   }
 
   function read(fn, fallback) {
@@ -92,7 +98,7 @@
   }
 
   function recover(fatal = false) {
-    if (!settings?.enabled || settings.recovery === 'off' || manual || recoveryAuto || inAd() || Date.now() - recoverAt < 20000) {
+    if (!contentReady || !settings?.enabled || settings.recovery === 'off' || manual || recoveryAuto || inAd() || Date.now() - recoverAt < 20000) {
       return;
     }
     if (C.profile(settings, location.pathname.startsWith('/shorts/'), fps).quality === 'auto') return;
@@ -117,7 +123,7 @@
 
   const handlers = {
     waiting: () => {
-      if (!video || video.paused || video.seeking || video.currentTime < 1 || inAd() || Date.now() - lastSeek < 3000) {
+      if (!contentReady || !video || video.paused || video.seeking || video.currentTime < 1 || inAd() || Date.now() - lastSeek < 3000) {
         return;
       }
       const now = Date.now();
@@ -184,46 +190,66 @@
 
   function tick() {
     if (!settings) return;
-    const p = findPlayer();
+    contentReady = false;
+    const isShort = location.pathname.startsWith('/shorts/');
+    const p = findPlayer(isShort);
     if (!p) {
       attach(null);
       player = null;
+      contentPlayer = null;
+      video = null;
       publish({ state: 'waiting', reason: 'openVideo' });
       return;
     }
 
-    const id = read(() => p.getVideoData().video_id, '') || location.pathname + location.search;
-    const changedPlayer = p !== player;
+    const changedPlayer = p !== contentPlayer;
     player = p;
-    if (id !== key) {
-      key = id;
-      reset();
-    } else if (changedPlayer) {
-      target = '';
-      lastAttempt = -Infinity;
-      autoApplied = false;
-    }
-
     video = p.querySelector('video');
     attach(video);
 
+    // Do not read ad identifiers as if they were a different content video.
     if (inAd()) {
       adWas = true;
-      target = '';
-      lastAttempt = -Infinity;
-      autoApplied = false;
       waits = [];
       waitingAt = 0;
       publish({ state: 'ad', reason: 'afterAd' });
       return;
     }
-    if (adWas) {
-      adWas = false;
-      fps = 0;
-      fpsSample = null;
-      waits = [];
-      waitingAt = 0;
+
+    const urlId = isShort
+      ? location.pathname.split('/')[2]
+      : location.pathname === '/watch' ? new URLSearchParams(location.search).get('v') : '';
+    const reportedId = read(() => p.getVideoData().video_id, '');
+    if (reportedId) identifiedPlayers.add(p);
+    // A player that has reported IDs can briefly return none as ads close.
+    // Players that never report IDs still keep the existing URL fallback.
+    const awaitingPostAdId = adWas && !reportedId && identifiedPlayers.has(p);
+    if (urlId && (awaitingPostAdId || (reportedId && reportedId !== urlId))) {
+      // YouTube can update either side first, during navigation or ad exit.
+      // Never request the new profile on the old (or ad) instance.
+      publish({ state: 'waiting', reason: 'openVideo' });
+      return;
     }
+
+    const id = (isShort ? 'shorts:' : 'video:') +
+      (urlId || reportedId || location.pathname + location.search);
+    if (id !== key) {
+      key = id;
+      reset();
+    } else if (changedPlayer || adWas) {
+      target = '';
+      lastAttempt = -Infinity;
+      autoApplied = false;
+      if (adWas) {
+        fps = 0;
+        fpsSample = null;
+        waits = [];
+        waitingAt = 0;
+      }
+    }
+    adWas = false;
+    contentReady = true;
+    contentPlayer = p;
 
     let levels = read(() => p.getAvailableQualityLevels(), []);
     if (!Array.isArray(levels)) levels = [];
@@ -232,7 +258,7 @@
     const data = read(() => p.getAvailableQualityData(), []);
     detectFps(data);
 
-    const choice = C.profile(settings, location.pathname.startsWith('/shorts/'), fps);
+    const choice = C.profile(settings, isShort, fps);
     const common = {
       current,
       currentLabel,
@@ -333,7 +359,7 @@
   }
 
   function onQualityClick(e) {
-    if (!e.isTrusted || !settings?.enabled || !settings.respectManual || !player || inAd()) return;
+    if (!contentReady || !e.isTrusted || !settings?.enabled || !settings.respectManual || !player || inAd()) return;
     const row = e.target?.closest?.('.ytp-menuitem');
     if (!row || !player.contains?.(row)) return;
     const label = String(row.querySelector?.('.ytp-menuitem-label')?.textContent || row.textContent || '').trim();
