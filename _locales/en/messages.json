@@ -1,9 +1,9 @@
 {
   "title": {
-    "message": "YouTube Quality Lock"
+    "message": "YouTube Quality Lock - Auto HD & 4K"
   },
   "description": {
-    "message": "Automatically request your preferred YouTube quality and reapply it when videos change."
+    "message": "Automatically request HD, 4K, or another preferred YouTube quality when available. Includes Shorts profiles."
   },
   "language": {
     "message": "Language"
@@ -174,7 +174,7 @@
     "message": "Automatically applies when a video opens."
   },
   "afterAd": {
-    "message": "Reapplies when the video resumes after the ad."
+    "message": "Automatic quality resumes after an ad. Manual choices are kept."
   },
   "manualHint": {
     "message": "Manual quality stays until the next video or until you save quality settings."
