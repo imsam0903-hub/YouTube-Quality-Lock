@@ -1,9 +1,9 @@
 {
   "title": {
-    "message": "YouTube 画质锁定"
+    "message": "视频画质锁定"
   },
   "description": {
-    "message": "自动请求首选 YouTube 画质，并在切换视频时重新应用。"
+    "message": "独立开发的扩展程序，用于 YouTube™，可自动请求首选的 HD、4K 或其他可用画质。"
   },
   "language": {
     "message": "语言"
