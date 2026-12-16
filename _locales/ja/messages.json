@@ -1,9 +1,9 @@
 {
   "title": {
-    "message": "YouTube 画質固定"
+    "message": "動画の画質固定"
   },
   "description": {
-    "message": "YouTube で好みの画質を自動でリクエストし、動画の切り替え時に再適用します。"
+    "message": "YouTube™ で使用するために独自に開発された拡張機能です。HD・4K など希望の画質を自動でリクエストします。"
   },
   "language": {
     "message": "言語"

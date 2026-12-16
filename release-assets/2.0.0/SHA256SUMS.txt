@@ -1,0 +1,2 @@
+4037895a79c4ad0dafa1f6ed9719cb2819aa0cafebf2c5da5d5c59ba86a07fc1  Video-Quality-Lock-v2.0.0-chrome-install.zip
+95d7551307bd3c82ebb1e1ca780eccee4ef63b213bb59429d7a27b4f8900784f  Video-Quality-Lock-v2.0.0-github-source.zip

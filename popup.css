@@ -13,7 +13,7 @@
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-soft: #eff6ff;
-  --brand: #ef3340;
+
   --switch-off: #cbd5e1;
   --switch-thumb: #ffffff;
   --focus-ring: rgba(37, 99, 235, 0.35);
@@ -124,17 +124,7 @@ html:not(:lang(ko)) body {
   border-bottom: 1px solid var(--border);
 }
 
-.logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--brand);
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(239, 51, 64, 0.28);
-}
+.logo { flex: none; width: 34px; height: 34px; object-fit: contain; }
 
 .brand {
   flex: 1;
