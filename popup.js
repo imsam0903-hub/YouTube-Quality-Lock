@@ -18,7 +18,8 @@ const reasons = new Set([
   'reduced',
   'errorAuto',
   'bufferAuto',
-  'connectionError'
+  'connectionError',
+  'needsRefresh'
 ]);
 const premiumStates = {
   confirmed: 'confirmed',
@@ -83,7 +84,9 @@ function renderStatus() {
           : 'checking'
         : r.ok
           ? 'connecting'
-          : 'connectionError';
+          : r.reason === 'needsRefresh'
+            ? 'needsRefresh'
+            : 'connectionError';
 
   el('statusPill').dataset.state = state;
   el('state').textContent = msg(state);
@@ -119,7 +122,7 @@ function renderStatus() {
         : r?.notYouTube
           ? 'openVideo'
           : 'statusHint';
-  el('detail').textContent = msg(detail);
+  el('detail').textContent = state === 'needsRefresh' ? '' : msg(detail);
 }
 
 function renderLanguage() {

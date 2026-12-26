@@ -1,16 +1,14 @@
 importScripts('core.js', 'locale.js');
 
 const C = globalThis.__YTQualityLockCore;
-const matches = ['https://www.youtube.com/*', 'https://m.youtube.com/*'];
 const isYT = url => /^https:\/\/(www\.|m\.)youtube\.com\//.test(url || '');
 
 async function connect(tabId, message) {
   try {
-    return await chrome.tabs.sendMessage(tabId, message);
+    const res = await chrome.tabs.sendMessage(tabId, message);
+    return res || { ok: false, reason: 'needsRefresh' };
   } catch {
-    await chrome.scripting.executeScript({ target: { tabId }, world: 'MAIN', files: ['core.js', 'engine.js'] });
-    await chrome.scripting.executeScript({ target: { tabId }, files: ['bridge.js'] });
-    return await chrome.tabs.sendMessage(tabId, message);
+    return { ok: false, reason: 'needsRefresh' };
   }
 }
 
@@ -58,25 +56,31 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   }
   if (message?.type === 'apply-all') {
     (async () => {
-      const tabs = (await chrome.tabs.query({ url: matches })).filter(t => t.id != null && !t.discarded);
-      const results = await Promise.allSettled(tabs.map(t => connect(t.id, { type: 'quality-apply' })));
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      if (tab?.id == null || (tab.url && !isYT(tab.url))) {
+        reply({ ok: true, total: 0, connected: 0 });
+        return;
+      }
+      const result = await connect(tab.id, { type: 'quality-apply' });
+      const connected = result?.ok === true ? 1 : 0;
       reply({
-        ok: true,
-        total: tabs.length,
-        connected: results.filter(r => r.status === 'fulfilled' && r.value?.ok === true).length
+        ok: connected === 1,
+        total: 1,
+        connected,
+        ...(result?.reason ? { reason: result.reason } : {})
       });
-    })().catch(() => reply({ ok: false }));
+    })().catch(() => reply({ ok: false, reason: 'needsRefresh' }));
     return true;
   }
   if (message?.type === 'get-active-status') {
     (async () => {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (tab?.id == null || !isYT(tab.url)) {
+      if (tab?.id == null || (tab.url && !isYT(tab.url))) {
         reply({ ok: true, notYouTube: true });
         return;
       }
       reply(await connect(tab.id, { type: 'quality-status' }));
-    })().catch(() => reply({ ok: false, reason: 'connectionError' }));
+    })().catch(() => reply({ ok: false, reason: 'needsRefresh' }));
     return true;
   }
 });
@@ -89,19 +93,9 @@ chrome.tabs.onUpdated.addListener((tabId, change) => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local' || (!changes.settings && !changes.uiLanguage)) return;
-  if (changes.uiLanguage) updateDefaultTitle().catch(() => {});
-  (async () => {
-    const tabs = (await chrome.tabs.query({ url: matches })).filter(t => t.id != null && !t.discarded);
-    await Promise.allSettled(
-      tabs.map(async t => {
-        const r = changes.settings
-          ? await connect(t.id, { type: 'quality-status' })
-          : await chrome.tabs.sendMessage(t.id, { type: 'quality-status' });
-        await setBadge(t.id, r?.status);
-      })
-    );
-  })().catch(() => {});
+  if (area === 'local' && changes.uiLanguage) {
+    updateDefaultTitle().catch(() => {});
+  }
 });
 
 async function updateDefaultTitle() {
