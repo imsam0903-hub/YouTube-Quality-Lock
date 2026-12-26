@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "탭에 연결하지 못했습니다. 유튜브 탭을 새로고침해 주세요."
   },
+  "needsRefresh": {
+    "message": "탭을 새로고침해 주세요."
+  },
   "confirmed": {
     "message": "Premium 확인됨"
   },

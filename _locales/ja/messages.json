@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "接続できません。YouTube のタブを再読み込みしてください。"
   },
+  "needsRefresh": {
+    "message": "タブを再読み込みしてください。"
+  },
   "confirmed": {
     "message": "Premium 確認済み"
   },

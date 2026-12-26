@@ -1,5 +1,12 @@
 # 변경 기록
 
+## 2.0.1 — 2026-12-24
+- 최소 권한 원칙 적용:
+  - `manifest.json`에서 `host_permissions` 및 `scripting` 권한을 제거하고 `permissions: ["storage"]`만 유지했습니다.
+  - `background.js`의 `chrome.scripting.executeScript` 폴백 주입 및 `tabs.query({ url })` 일괄 조회 로직을 제거했습니다.
+  - 설정 및 언어 변경 시 배지·툴팁 갱신은 `bridge.js`의 `storage.onChanged` 수신 후 `quality-report` 메시지로 전달하도록 변경했습니다.
+  - 미연결 탭(설치/업데이트 전 이미 열려 있던 YouTube 탭)에서는 `needsRefresh` 상태를 반환하고 11개 언어 모두에 짧은 새로고침 안내 문구를 추가했습니다.
+
 ## 2.0.0 — 2026-12-16
 - Chrome 웹 스토어 명의 도용 및 지적 재산 정책(Red Nickel) 준수를 위한 정식 패키지 정비:
   - 확장 프로그램 이름(`동영상 화질 고정` / `Video Quality Lock - Auto HD & 4K`) 및 11개 언어 전체 설명에 독립 개발 확장임을 명시하고 상표 사칭 요소를 제거했습니다.

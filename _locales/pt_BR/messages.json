@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Falha na conexão. Recarregue a guia do YouTube."
   },
+  "needsRefresh": {
+    "message": "Recarregue esta guia."
+  },
   "confirmed": {
     "message": "Premium confirmado"
   },

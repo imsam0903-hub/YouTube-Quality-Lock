@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "No se pudo conectar. Recarga la pestaña de YouTube."
   },
+  "needsRefresh": {
+    "message": "Recarga esta pestaña."
+  },
   "confirmed": {
     "message": "Premium confirmado"
   },

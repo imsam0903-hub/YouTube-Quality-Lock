@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Conectare eșuată. Reîncarcă fila YouTube."
   },
+  "needsRefresh": {
+    "message": "Reîncarcă această filă."
+  },
   "confirmed": {
     "message": "Premium confirmat"
   },

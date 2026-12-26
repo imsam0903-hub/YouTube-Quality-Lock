@@ -300,11 +300,13 @@ main {
   background: var(--st-manual-dot);
 }
 
-.status-pill[data-state="recovery"] {
+.status-pill[data-state="recovery"],
+.status-pill[data-state="needsRefresh"] {
   background: var(--st-warn-bg);
   color: var(--st-warn-fg);
 }
-.status-pill[data-state="recovery"] .dot {
+.status-pill[data-state="recovery"] .dot,
+.status-pill[data-state="needsRefresh"] .dot {
   background: var(--st-warn-dot);
 }
 

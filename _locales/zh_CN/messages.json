@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "连接失败。请刷新 YouTube 标签页。"
   },
+  "needsRefresh": {
+    "message": "请刷新此标签页。"
+  },
   "confirmed": {
     "message": "已确认 Premium"
   },

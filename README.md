@@ -1,6 +1,6 @@
 # 동영상 화질 고정 · Video Quality Lock - Auto HD & 4K
 
-현재 소스 버전: **2.0.0** | Chrome 111 이상 | Manifest V3
+현재 소스 버전: **2.0.1** | Chrome 111 이상 | Manifest V3
 
 YouTube™에서 사용하도록 독립적으로 개발된 Chrome 확장 프로그램입니다. 지원되는 최고 화질(HD·4K·8K) 또는 선호 해상도를 자동으로 요청하며, 실제 적용 여부는 플레이어 상태를 기준으로 표시합니다.
 
@@ -25,8 +25,7 @@ YouTube™에서 사용하도록 독립적으로 개발된 Chrome 확장 프로�
 
 ## 권한 및 한계
 - `storage`: 선호 화질 및 옵션을 브라우저 로컬 저장소에 보관합니다.
-- `scripting`: 이미 열린 탭에서 연결이 끊긴 경우 스크립트를 다시 연결합니다.
-- 호스트 권한: `www.youtube.com`, `m.youtube.com`에 한정합니다. 모바일 웹 및 Shorts의 실기기 호환성은 미검증입니다.
+- 별도의 `host_permissions` 및 `scripting` 권한을 사용하지 않으며, `content_scripts.matches`(`https://www.youtube.com/*`, `https://m.youtube.com/*`) 범위에서만 동작합니다. 이미 열려 있던 YouTube 탭은 설치/업데이트 후 새로고침이 필요합니다. 모바일 웹 및 Shorts의 실기기 호환성은 미검증입니다.
 - 플레이어 내부 인터페이스는 변경될 수 있습니다. 목표 화질, Premium, FPS 표시가 실제 재생 상태와 즉시 일치하지 않을 수 있습니다. YouTube 및 Google LLC와 제휴·승인·보증 관계가 없습니다.
 
 ## 개발 검증

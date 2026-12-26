@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Connexion impossible. Rechargez l’onglet YouTube."
   },
+  "needsRefresh": {
+    "message": "Veuillez recharger cet onglet."
+  },
   "confirmed": {
     "message": "Premium confirmé"
   },

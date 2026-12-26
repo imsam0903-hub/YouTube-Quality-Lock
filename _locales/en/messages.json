@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Could not connect. Reload the YouTube tab."
   },
+  "needsRefresh": {
+    "message": "Please reload this tab."
+  },
   "confirmed": {
     "message": "Premium confirmed"
   },

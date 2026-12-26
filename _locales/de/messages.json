@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Verbindung fehlgeschlagen. Laden Sie den YouTube-Tab neu."
   },
+  "needsRefresh": {
+    "message": "Bitte laden Sie den Tab neu."
+  },
   "confirmed": {
     "message": "Premium bestätigt"
   },

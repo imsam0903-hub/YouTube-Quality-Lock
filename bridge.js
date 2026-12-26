@@ -70,10 +70,14 @@
   }
 
   function onStorage(changes, area) {
-    if (!alive()) return;
-    if (area === 'local' && changes.settings) {
+    if (!alive() || area !== 'local') return;
+    if (changes.settings) {
       settings = changes.settings.newValue || {};
       send();
+      void report();
+    }
+    if (changes.uiLanguage) {
+      void report();
     }
   }
 

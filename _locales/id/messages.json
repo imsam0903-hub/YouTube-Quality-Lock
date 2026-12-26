@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Gagal terhubung. Muat ulang tab YouTube."
   },
+  "needsRefresh": {
+    "message": "Muat ulang tab ini."
+  },
   "confirmed": {
     "message": "Premium terkonfirmasi"
   },

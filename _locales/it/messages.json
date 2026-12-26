@@ -143,6 +143,9 @@
   "connectionError": {
     "message": "Connessione non riuscita. Ricarica la scheda YouTube."
   },
+  "needsRefresh": {
+    "message": "Ricarica questa scheda."
+  },
   "confirmed": {
     "message": "Premium confermato"
   },
